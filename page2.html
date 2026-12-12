@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3e8d2">
+<title>Pahina 1 | Ang Aking Kabataan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--paper:#f3e8d2;
+--ink:#463426;
+--brown:#806044;
+--green:#687653;
+--muted:#8b7863;
+--line:#bda987;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+min-height:100vh;
+padding:30px 15px;
+background:#c9b99d;
+color:var(--ink);
+font-family:Poppins,sans-serif;
+background-image:radial-gradient(#8f795c22 1px,transparent 1px);
+background-size:9px 9px;
+}
+
+.sheet{
+width:min(1050px,100%);
+margin:auto;
+background:var(--paper);
+position:relative;
+overflow:hidden;
+border:1px solid var(--line);
+box-shadow:0 18px 55px #34261955;
+background-image:repeating-linear-gradient(0deg,transparent 0 35px,#9d846018 36px,transparent 37px);
+}
+
+.sheet:before{
+content:"";
+position:absolute;
+inset:13px;
+border:1px solid #9c80604d;
+pointer-events:none;
+}
+
+.top{
+height:12px;
+background:repeating-linear-gradient(135deg,#6c7654 0 12px,#e9d9bc 12px 24px,#98704e 24px 36px);
+}
+
+.inner{
+position:relative;
+z-index:1;
+padding:clamp(28px,6vw,65px);
+}
+
+.kicker{
+text-align:center;
+font-size:10px;
+letter-spacing:4px;
+text-transform:uppercase;
+color:var(--muted);
+}
+
+h1{
+text-align:center;
+font:clamp(42px,7vw,72px)/1.05 "DM Serif Display",serif;
+margin:12px 0 4px;
+color:#493525;
+}
+
+.subtitle{
+text-align:center;
+font:27px Caveat,cursive;
+color:var(--green);
+}
+
+/* NAVIGATION */
+
+.navigation{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:13px;
+margin:28px auto 35px;
+max-width:850px;
+}
+
+.nav-btn{
+display:inline-block;
+text-decoration:none;
+color:#59432e;
+background:#e6d4b5;
+border:1px solid #bda987;
+padding:11px 20px;
+font-family:Poppins,sans-serif;
+font-size:12px;
+font-weight:600;
+letter-spacing:1px;
+box-shadow:3px 4px 0 #b7a17f;
+transition:.25s ease;
+position:relative;
+}
+
+.nav-btn:nth-child(odd){
+transform:rotate(-2deg);
+background:#eee0c5;
+}
+
+.nav-btn:nth-child(even){
+transform:rotate(2deg);
+background:#d9d8bd;
+}
+
+.nav-btn:hover{
+transform:translateY(-5px) rotate(0deg);
+background:#657253;
+color:white;
+box-shadow:3px 8px 0 #a28b69;
+}
+
+.nav-btn.active{
+background:#657253;
+color:white;
+border-color:#526044;
+}
+
+.intro{
+text-align:center;
+max-width:650px;
+margin:18px auto 35px;
+font-size:13px;
+line-height:1.9;
+color:#76634e;
+}
+
+.stars{
+text-align:center;
+color:#9b815d;
+letter-spacing:10px;
+margin:20px 0;
+}
+
+.memories{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:34px;
+max-width:790px;
+margin:0 auto 34px;
+align-items:start;
+}
+
+.memory{
+position:relative;
+background:#fff9ed;
+padding:12px 12px 43px;
+box-shadow:0 8px 18px #59452b30;
+border:1px solid #d7c5a5;
+}
+
+.memory:nth-child(1){
+transform:rotate(-3deg);
+margin-top:20px;
+}
+
+.memory:nth-child(2){
+transform:rotate(3deg);
+margin-top:55px;
+}
+
+.tape{
+position:absolute;
+top:-12px;
+left:37%;
+width:76px;
+height:24px;
+background:#c6b58b99;
+transform:rotate(-8deg);
+z-index:2;
+}
+
+.travel-photo{
+width:100%;
+max-width:550px;
+margin:20px auto;
+padding:9px;
+background:#fff9ed;
+border:1px solid #d7c5a5;
+box-shadow:0 6px 15px #59452b25;
+transform:rotate(-1deg);
+}
+
+.travel-photo img{
+width:100%;
+display:block;
+aspect-ratio:16/9;
+object-fit:cover;
+}
+
+.caption{
+position:absolute;
+bottom:9px;
+left:10px;
+right:10px;
+text-align:center;
+font:21px Caveat,cursive;
+color:#76634d;
+}
+
+.caption-input{
+display:block;
+width:100%;
+margin-top:12px;
+border:0;
+border-bottom:1px dashed #bca783;
+background:transparent;
+text-align:center;
+padding:5px;
+color:#76634d;
+font:18px Caveat,cursive;
+outline:none;
+}
+
+.story{
+max-width:790px;
+margin:15px auto 30px;
+padding:25px 28px;
+background:#e8dcc5;
+border:1px solid #c8b592;
+position:relative;
+}
+
+.story h2,.audio h2{
+font:25px "Playfair Display",serif;
+text-align:center;
+margin-bottom:12px;
+color:#523d2c;
+}
+
+.story p{
+font-size:13px;
+line-height:2;
+color:#695640;
+text-align:justify;
+}
+
+.story .hand{
+text-align:right;
+font:22px Caveat,cursive;
+color:var(--green);
+margin-top:12px;
+}
+
+.audio{
+max-width:790px;
+margin:0 auto;
+padding:23px 20px;
+border:1px dashed #a88e6b;
+text-align:center;
+}
+
+.audio p{
+font-size:12px;
+line-height:1.8;
+color:#75634e;
+max-width:560px;
+margin:0 auto 15px;
+}
+
+.audio-icon{
+font-size:30px;
+color:var(--green);
+margin-bottom:8px;
+}
+
+.qrrow{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+margin:18px auto;
+}
+
+.qrbox{
+background:#fff;
+padding:9px;
+border:1px solid #c6b28f;
+box-shadow:3px 4px 0 #b8a17c;
+}
+
+#qr{
+display:block;
+width:118px;
+height:118px;
+}
+
+.qrlabel{
+font:22px Caveat,cursive;
+color:var(--green);
+max-width:180px;
+text-align:left;
+}
+
+/* WEBSITE BUTTON */
+
+.website-btn{
+display:block;
+width:max-content;
+max-width:100%;
+margin:20px auto 5px;
+padding:12px 25px;
+background:#687653;
+color:white;
+text-decoration:none;
+font-family:Poppins,sans-serif;
+font-size:12px;
+font-weight:600;
+letter-spacing:1px;
+border:1px solid #526044;
+box-shadow:3px 4px 0 #b8a17c;
+transition:.25s ease;
+}
+
+.website-btn:hover{
+background:#806044;
+transform:translateY(-4px);
+box-shadow:3px 7px 0 #b8a17c;
+}
+
+.form{
+max-width:600px;
+margin:18px auto 0;
+text-align:left;
+}
+
+.form label{
+display:block;
+font-size:10px;
+letter-spacing:1px;
+font-weight:600;
+color:#75634e;
+margin-bottom:7px;
+}
+
+.controls{
+display:flex;
+gap:8px;
+}
+
+.controls input{
+flex:1;
+min-width:0;
+padding:11px;
+border:1px solid #bda987;
+background:#fffaf0;
+font:12px Poppins;
+color:#493525;
+}
+
+.controls button{
+border:0;
+background:#596448;
+color:#fff;
+padding:0 16px;
+font:12px Poppins;
+cursor:pointer;
+}
+
+.hint{
+font-size:10px!important;
+margin:8px auto 0!important;
+}
+
+.end{
+text-align:center;
+font:23px Caveat,cursive;
+color:#7b674f;
+margin:30px 0 0;
+}
+
+.page-no{
+position:absolute;
+right:28px;
+top:24px;
+font:17px Caveat,cursive;
+color:#9b815d;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:650px){
+
+body{
+padding:10px 7px;
+}
+
+.inner{
+padding:35px 23px;
+}
+
+.navigation{
+gap:10px;
+margin:25px auto 30px;
+}
+
+.nav-btn{
+padding:10px 14px;
+font-size:10px;
+}
+
+.memories{
+gap:15px;
+}
+
+.memory{
+padding:7px 7px 36px;
+}
+
+.caption{
+font-size:17px;
+}
+
+.qrrow{
+gap:12px;
+}
+
+.qrlabel{
+font-size:19px;
+}
+
+.controls{
+flex-direction:column;
+}
+
+.controls button{
+padding:11px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<main class="sheet">
+
+<div class="top"></div>
+
+<div class="inner">
+
+<div class="page-no">01</div>
+
+<p class="kicker">Mga alaala mula sa simula</p>
+
+<h1>Ang Aming Kabataan</h1>
+
+<p class="subtitle">“Dito nagsimula ang aming kuwento...”</p>
+
+<!-- NAVIGATION BUTTONS -->
+
+<nav class="navigation">
+
+<a href="index.html" class="nav-btn">
+⌂ Home
+</a>
+
+<a href="page2.html" class="nav-btn active">
+✦ Pahina 1
+</a>
+
+<a href="page3.html" class="nav-btn">
+♡ Pahina 2
+</a>
+
+<a href="page4.html" class="nav-btn">
+❀ Pahina 3
+</a>
+
+</nav>
+
+<div class="stars">✦ ✧ ✦</div>
+
+<p class="intro">
+Bawat larawan ay may dalang alaala. Sa pahinang ito, balikan natin ang mga unang taon ng aking buhay—ang mga simpleng sandali, masasayang karanasan, at mga kuwentong unang bumuo sa kung sino ako ngayon.
+</p>
+
+<section class="story">
+
+<h2>Isang Kuwento ng Pagkabata</h2>
+
+<p>
+Noong ako ay bata pa, napakaraming bagay ang bago at kapana-panabik para sa akin. Sa bawat araw, may bagong natututuhan, bagong lugar na nakikita, at bagong alaalang nabubuo kasama ang aking pamilya. Maaaring simple lamang ang mga sandaling iyon noon, ngunit ngayon ay mahalagang bahagi na sila ng aking buhay.
+</p>
+
+<p class="hand">
+“Ang mga unang alaala ang simula ng aking paglalakbay.”
+</p>
+
+</section>
+
+<section class="audio">
+
+<div class="audio-icon">♫</div>
+
+<h2>Pakinggan ang Aming Unang Kuwento</h2>
+
+<p>
+I-scan ang QR code upang mapakinggan ang audio recording ng aking ina na nagkukuwento tungkol sa araw ng aking kapanganakan, o ang audio ng aking unang tawa.
+</p>
+
+<div class="qrrow">
+
+<div class="qrbox">
+<img id="qr" alt="QR code para sa audio recording" src="qr2.jpg">
+</div>
+
+<div class="qrlabel">
+Isang tinig mula sa nakaraan ♡
+</div>
+
+</div>
+
+<!-- WEBSITE BUTTON -->
+<a
+href="tinig.html"
+target="_blank"
+rel="noopener noreferrer"
+class="website-btn">
+♡ Buksan ang Website
+</a>
+
+</section>
+
+<p class="end">
+“Ang bawat alaala ay bahagi ng aking kuwento.” ♡
+</p>
+
+</div>
+</main>
+
+</body>
+</html>
