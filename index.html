@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ang Aking Paglalakbay | Scrapbook Cover</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#f3e8d2;
+  --paper2:#e8d8bb;
+  --ink:#3e3024;
+  --brown:#76543b;
+  --green:#657253;
+  --muted:#8b7863;
+  --line:rgba(92,67,45,.2);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  color:var(--ink);
+  font-family:Poppins,sans-serif;
+  background:#c9b99d;
+  background-image:radial-gradient(#8f795c22 1px,transparent 1px);
+  background-size:9px 9px;
+  padding:34px 16px;
+}
+
+.page{
+  width:min(1100px,100%);
+  margin:auto;
+  position:relative;
+  overflow:hidden;
+  background:var(--paper);
+  background-image:
+    linear-gradient(90deg,transparent 0 49.8%,#b9a17b12 50%,transparent 50.2%),
+    repeating-linear-gradient(0deg,transparent 0 34px,#9d846022 35px,transparent 36px);
+  border:1px solid #bda987;
+  box-shadow:0 18px 55px #34261955;
+}
+
+.page:before,.page:after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+}
+
+.page:before{
+  inset:13px;
+  border:1px solid #9c80604d;
+}
+
+.page:after{
+  inset:20px;
+  border:1px dashed #9c806044;
+}
+
+.topline{
+  height:12px;
+  background:repeating-linear-gradient(
+    135deg,
+    #6c7654 0 12px,
+    #e9d9bc 12px 24px,
+    #98704e 24px 36px
+  );
+}
+
+.content{
+  position:relative;
+  z-index:2;
+  padding:clamp(28px,6vw,68px);
+}
+
+.eyebrow{
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:5px;
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+}
+
+h1{
+  font-family:"DM Serif Display",serif;
+  text-align:center;
+  font-size:clamp(43px,8vw,88px);
+  line-height:.98;
+  font-weight:400;
+  margin:17px auto 10px;
+  max-width:850px;
+  color:#493525;
+}
+
+h1 span{
+  display:block;
+  font-family:"Playfair Display",serif;
+  font-size:.48em;
+  letter-spacing:5px;
+  color:#7b674f;
+  margin:12px 0;
+}
+
+.subtitle{
+  text-align:center;
+  font-family:Caveat,cursive;
+  font-size:clamp(22px,3vw,30px);
+  color:var(--green);
+  margin:12px 0 25px;
+}
+
+/* NAVIGATION */
+
+.navigation{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:13px;
+  margin:28px auto 35px;
+  max-width:850px;
+}
+
+.nav-btn{
+  display:inline-block;
+  text-decoration:none;
+  color:#59432e;
+  background:#e6d4b5;
+  border:1px solid #bda987;
+  padding:11px 20px;
+  font-family:Poppins,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+  box-shadow:3px 4px 0 #b7a17f;
+  transition:.25s ease;
+  position:relative;
+}
+
+.nav-btn:nth-child(odd){
+  transform:rotate(-2deg);
+  background:#eee0c5;
+}
+
+.nav-btn:nth-child(even){
+  transform:rotate(2deg);
+  background:#d9d8bd;
+}
+
+.nav-btn:hover{
+  transform:translateY(-5px) rotate(0deg);
+  background:#657253;
+  color:white;
+  box-shadow:3px 8px 0 #a28b69;
+}
+
+.nav-btn.active{
+  background:#657253;
+  color:white;
+  border-color:#526044;
+}
+
+/* DECORATIVE LINE */
+
+.rule{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  justify-content:center;
+  margin:20px 0;
+}
+
+.rule:before,.rule:after{
+  content:"";
+  height:1px;
+  background:#a78d6b;
+  width:min(150px,22vw);
+}
+
+.rule span{
+  color:#8a7657;
+  font-size:18px;
+}
+
+/* PHOTO SECTION */
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1.1fr 1fr;
+  gap:18px;
+  align-items:center;
+  margin:26px auto 38px;
+  max-width:850px;
+}
+
+.photo{
+  background:#fff9ed;
+  padding:10px 10px 34px;
+  box-shadow:0 7px 15px #59452b2b;
+  border:1px solid #d7c5a5;
+  position:relative;
+}
+
+.photo img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  filter:sepia(.22) saturate(.8);
+}
+
+.photo .placeholder{
+  aspect-ratio:4/5;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:14px;
+  color:#8b765b;
+  background:linear-gradient(145deg,#ded0b5,#f7edda);
+  font-family:Caveat,cursive;
+  font-size:24px;
+}
+
+.photo small{
+  position:absolute;
+  bottom:8px;
+  left:0;
+  right:0;
+  text-align:center;
+  font-family:Caveat,cursive;
+  font-size:18px;
+  color:#76634d;
+}
+
+.photo.left{transform:rotate(-7deg)}
+.photo.right{transform:rotate(7deg)}
+
+.photo.center{
+  transform:rotate(1deg);
+  padding:12px 12px 38px;
+}
+
+.photo.center .placeholder{
+  aspect-ratio:4/4.5;
+  font-size:28px;
+}
+
+.tape{
+  position:absolute;
+  top:-10px;
+  left:34%;
+  width:70px;
+  height:22px;
+  background:#c4b48a99;
+  transform:rotate(-8deg);
+  z-index:2;
+}
+
+/* INFORMATION */
+
+.info{
+  max-width:720px;
+  margin:0 auto;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:24px 12px;
+  text-align:center;
+}
+
+.info .label{
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.names{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(22px,4vw,31px);
+  color:#523d2c;
+}
+
+.names em{
+  font-family:Caveat,cursive;
+  color:var(--green);
+  font-size:25px;
+  font-style:normal;
+  padding:0 8px;
+}
+
+.details{
+  display:flex;
+  justify-content:center;
+  gap:26px;
+  flex-wrap:wrap;
+  margin-top:17px;
+  font-size:12px;
+  color:#75634e;
+}
+
+.details strong{
+  color:#4b3929;
+  font-weight:600;
+}
+
+/* QR SECTION */
+
+.qr-area{
+  max-width:760px;
+  margin:38px auto 8px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:26px;
+  align-items:center;
+  background:#e8dcc5;
+  border:1px solid #c8b592;
+  padding:22px;
+}
+
+.qr-copy h2{
+  font-family:"Playfair Display",serif;
+  font-size:25px;
+  font-weight:600;
+  margin-bottom:7px;
+}
+
+.qr-copy p{
+  font-size:12px;
+  line-height:1.8;
+  color:#75634e;
+}
+
+.qr-copy .hand{
+  font-family:Caveat,cursive;
+  font-size:22px;
+  color:var(--green);
+  margin-top:9px;
+}
+
+.qr-box{
+  background:#fff;
+  padding:10px;
+  border:1px solid #c6b28f;
+  box-shadow:3px 4px 0 #b8a17c;
+}
+
+#qrImage{
+  display:block;
+  width:130px;
+  height:130px;
+  object-fit:contain;
+}
+
+.qr-form{
+  max-width:760px;
+  margin:18px auto 0;
+  padding:0 4px;
+}
+
+.qr-form label{
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  color:#75634e;
+  margin-bottom:7px;
+}
+
+.qr-controls{
+  display:flex;
+  gap:8px;
+}
+
+.qr-controls input{
+  min-width:0;
+  flex:1;
+  padding:12px;
+  border:1px solid #bda987;
+  background:#fffaf0;
+  color:#493525;
+  font:12px Poppins,sans-serif;
+  outline:none;
+}
+
+.qr-controls button{
+  border:0;
+  background:#596448;
+  color:#fff;
+  padding:0 18px;
+  font:500 12px Poppins;
+  cursor:pointer;
+}
+
+.qr-controls button:hover{
+  background:#435037;
+}
+
+.note{
+  text-align:center;
+  font-size:10px;
+  color:#89775f;
+  margin-top:9px;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  margin:35px 0 4px;
+  font-family:Caveat,cursive;
+  font-size:22px;
+  color:#7b674f;
+}
+
+/* LEAVES */
+
+.leaf{
+  position:absolute;
+  color:#71805c;
+  font-size:50px;
+  opacity:.55;
+  z-index:1;
+}
+
+.leaf.a{
+  top:70px;
+  left:26px;
+  transform:rotate(-35deg);
+}
+
+.leaf.b{
+  right:26px;
+  top:85px;
+  transform:rotate(35deg);
+}
+
+.leaf.c{
+  bottom:75px;
+  left:28px;
+  transform:rotate(140deg);
+}
+
+.leaf.d{
+  bottom:65px;
+  right:28px;
+  transform:rotate(210deg);
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+  body{padding:12px 8px}
+
+  .content{padding:38px 25px}
+
+  .hero-grid{gap:9px}
+
+  .photo{
+    padding:6px 6px 26px;
+  }
+
+  .photo small{font-size:14px}
+
+  .photo.center{
+    padding:8px 8px 30px;
+  }
+
+  .navigation{gap:10px}
+
+  .nav-btn{
+    padding:10px 14px;
+    font-size:10px;
+  }
+
+  .qr-area{
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:15px;
+  }
+
+  .qr-box{justify-self:center}
+
+  .qr-controls{flex-direction:column}
+
+  .qr-controls button{padding:12px}
+
+  .details{gap:10px 18px}
+
+  .leaf{font-size:32px}
+
+  .leaf.a{left:15px}
+  .leaf.b{right:15px}
+}
+
+/* VIDEO BUTTON AND POPUP */
+
+.watch-video-wrap{
+  max-width:760px;
+  margin:18px auto 0;
+  text-align:center;
+}
+
+.watch-video-btn{
+  display:inline-block;
+  border:1px solid #526044;
+  background:#596448;
+  color:#fff;
+  padding:12px 24px;
+  font:600 12px Poppins,sans-serif;
+  letter-spacing:1px;
+  cursor:pointer;
+  box-shadow:3px 4px 0 #b8a17c;
+  transition:.2s ease;
+}
+
+.watch-video-btn:hover{
+  background:#435037;
+  transform:translateY(-2px);
+}
+
+.video-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(30,24,18,.82);
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+
+.video-modal.show{
+  display:flex;
+}
+
+.video-modal-content{
+  position:relative;
+  width:min(850px,100%);
+  background:#f3e8d2;
+  border:1px solid #bda987;
+  padding:18px;
+  box-shadow:0 18px 55px #0008;
+}
+
+.video-modal-content h2{
+  font-family:"Playfair Display",serif;
+  color:#493525;
+  text-align:center;
+  margin:4px 35px 14px;
+}
+
+.video-modal video{
+  display:block;
+  width:100%;
+  max-height:70vh;
+  background:#17130f;
+}
+
+.video-close{
+  position:absolute;
+  top:8px;
+  right:10px;
+  border:0;
+  background:#596448;
+  color:white;
+  width:32px;
+  height:32px;
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+}
+
+@media(max-width:650px){
+  .watch-video-btn{width:100%}
+  .video-modal-content{padding:12px}
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <div class="topline"></div>
+
+  <span class="leaf a">❧</span>
+  <span class="leaf b">❧</span>
+  <span class="leaf c">❧</span>
+  <span class="leaf d">❧</span>
+
+  <div class="content">
+
+    <p class="eyebrow">
+      A collection of memories · ICT 11-4
+    </p>
+
+    <h1>
+      Ang Aming
+      <span>PAGLALAKBAY</span>
+    </h1>
+
+    <p class="subtitle">
+      Isang Buhay na Memorya
+    </p>
+
+    <!-- NAVIGATION BUTTONS -->
+
+    <nav class="navigation">
+
+      <a href="index.html" class="nav-btn active">
+        ⌂ Home
+      </a>
+
+      <a href="page2.html" class="nav-btn">
+        ✦ Pahina 1
+      </a>
+
+      <a href="page3.html" class="nav-btn">
+        ♡ Pahina 2
+      </a>
+
+      <a href="page4.html" class="nav-btn">
+        ❀ Pahina 3
+      </a>
+
+    </nav>
+
+    <div class="rule">
+      <span>✦</span>
+    </div>
+
+    <!-- INFORMATION -->
+
+    <section class="info">
+
+      <p class="label">Inihanda nina</p>
+
+      <div class="names">
+        Nerow <em>&</em> Crystal
+      </div>
+
+      <div class="details">
+
+        <span>
+          <strong>Section:</strong> ICT 11-4
+        </span>
+
+        <span>
+          <strong>Asignatura:</strong> Performance Task 3
+        </span>
+
+        <span>
+          <strong>Paaralan:</strong>
+          Gateway Institute of Science and Technology
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- QR CODE -->
+
+    <section class="qr-area">
+
+      <div class="qr-copy">
+
+        <h2>I-scan para sa Panimulang Panonood</h2>
+
+        <p>
+          May mga kuwentong mas magandang balikan
+          sa pamamagitan ng larawan at video.
+          I-scan ang QR code gamit ang inyong
+          smartphone upang mapanood ang aming
+          maikling teaser video.
+        </p>
+
+        <p class="hand">
+          Bawat alaala, bahagi ng aming kuwento. ♡
+        </p>
+
+      </div>
+
+      <div class="qr-box">
+        <img
+          id="qrImage"
+          alt="QR code para sa teaser video"
+          src="qr1.jpg"
+        >
+      </div>
+
+    </section>
+
+    <!-- WATCH VIDEO BUTTON -->
+
+    <div class="watch-video-wrap">
+      <button
+        type="button"
+        class="watch-video-btn"
+        onclick="openVideo()">
+        ▶ Panoorin ang Video
+      </button>
+    </div>
+
+    <p class="footer">
+      “Ang bawat paglalakbay ay may kuwentong dapat alalahanin.”
+    </p>
+
+  </div>
+</main>
+
+<!-- VIDEO POPUP -->
+
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+
+  <div class="video-modal-content">
+
+    <button
+      type="button"
+      class="video-close"
+      onclick="closeVideo()"
+      aria-label="Isara">
+      ×
+    </button>
+
+    <h2 id="videoTitle">Ang Aming Video</h2>
+
+    <video id="popupVideo" controls playsinline>
+      Hindi suportado ng browser mo ang video playback.
+    </video>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ILAGAY ANG SARILI MONG VIDEO FILE O LINK DITO */
+
+const VIDEO_URL = "teaser.mp4";
+
+
+function openVideo(){
+
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('popupVideo');
+
+  if(!VIDEO_URL || VIDEO_URL.includes("ILAGAY_DITO")){
+    alert('Ilagay muna ang video link o filename sa VIDEO_URL sa JavaScript.');
+    return;
+  }
+
+  if(video.getAttribute('src') !== VIDEO_URL){
+    video.src = VIDEO_URL;
+    video.load();
+  }
+
+  modal.classList.add('show');
+
+  video.play().catch(() => {
+    // Pindutin ang Play kung hindi awtomatikong mag-play.
+  });
+
+}
+
+
+function closeVideo(){
+
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('popupVideo');
+
+  video.pause();
+  modal.classList.remove('show');
+
+}
+
+
+/* CLICK OUTSIDE TO CLOSE */
+
+document.getElementById('videoModal').addEventListener('click', function(event){
+
+  if(event.target === this){
+    closeVideo();
+  }
+
+});
+
+
+/* ESCAPE KEY TO CLOSE */
+
+document.addEventListener('keydown', function(event){
+
+  if(event.key === 'Escape'){
+    closeVideo();
+  }
+
+});
+
+
+</script>
+
+</body>
+</html>
