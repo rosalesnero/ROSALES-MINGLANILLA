@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3e8d2">
+<title>Pahina 3 | Aking Pangarap at Inspirasyon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#f3e8d2; --ink:#463426; --brown:#806044;
+  --green:#687653; --muted:#8b7863; --line:#bda987;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;padding:30px 15px;background:#c9b99d;color:var(--ink);
+  font-family:Poppins,sans-serif;
+  background-image:radial-gradient(#8f795c22 1px,transparent 1px);
+  background-size:9px 9px;
+}
+.navigation{
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:13px;margin:28px auto 35px;max-width:850px;
+}
+.nav-btn{
+  display:inline-block;text-decoration:none;color:#59432e;
+  background:#e6d4b5;border:1px solid #bda987;padding:11px 20px;
+  font-family:Poppins,sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:1px;box-shadow:3px 4px 0 #b7a17f;
+  transition:.25s ease;position:relative;
+}
+.nav-btn:nth-child(odd){transform:rotate(-2deg);background:#eee0c5}
+.nav-btn:nth-child(even){transform:rotate(2deg);background:#d9d8bd}
+.nav-btn:hover{
+  transform:translateY(-5px) rotate(0deg);
+  background:#657253;color:white;box-shadow:3px 8px 0 #a28b69;
+}
+.nav-btn.active{background:#657253;color:white;border-color:#526044}
+
+.sheet{
+  width:min(1050px,100%);margin:auto;background:var(--paper);
+  position:relative;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 18px 55px #34261955;
+  background-image:repeating-linear-gradient(0deg,transparent 0 35px,#9d846018 36px,transparent 37px);
+}
+.sheet:before{
+  content:"";position:absolute;inset:13px;
+  border:1px solid #9c80604d;pointer-events:none;
+}
+.top{
+  height:12px;
+  background:repeating-linear-gradient(135deg,#6c7654 0 12px,#e9d9bc 12px 24px,#98704e 24px 36px);
+}
+.inner{position:relative;z-index:1;padding:clamp(28px,6vw,65px)}
+.page-no{position:absolute;right:28px;top:24px;font:17px Caveat,cursive;color:#9b815d}
+.kicker{text-align:center;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+h1{text-align:center;font:clamp(40px,6vw,66px)/1.05 "DM Serif Display",serif;margin:13px 0 4px;color:#493525}
+.subtitle{text-align:center;font:27px Caveat,cursive;color:var(--green)}
+.intro{max-width:720px;margin:18px auto 28px;text-align:center;font-size:13px;line-height:1.9;color:#76634e}
+.rule{text-align:center;color:#9b815d;letter-spacing:10px;margin:22px 0}
+.section-title{text-align:center;font:25px "Playfair Display",serif;color:#523d2c;margin:10px 0 18px}
+
+.dream-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;max-width:870px;margin:0 auto 32px;
+}
+.dream-card{
+  position:relative;background:#fff9ed;padding:10px 10px 48px;
+  border:1px solid #d7c5a5;box-shadow:0 8px 18px #59452b30;
+}
+.dream-card:nth-child(1){transform:rotate(-2deg)}
+.dream-card:nth-child(2){transform:rotate(1.5deg);margin-top:18px}
+.dream-card:nth-child(3){transform:rotate(2deg)}
+.tape{
+  position:absolute;top:-11px;left:34%;width:70px;height:22px;
+  background:#c6b58b99;transform:rotate(-8deg);z-index:2;
+}
+.dream-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.card-caption{
+  position:absolute;bottom:8px;left:8px;right:8px;
+  text-align:center;font:21px Caveat,cursive;color:#76634d;
+}
+.story{
+  max-width:870px;margin:10px auto 30px;padding:24px 28px;
+  background:#e8dcc5;border:1px solid #c8b592;
+}
+.story h2,.vision h2{
+  font:25px "Playfair Display",serif;text-align:center;
+  margin-bottom:12px;color:#523d2c;
+}
+.story p{font-size:13px;line-height:2;color:#695640;text-align:justify}
+.story .hand{text-align:right;font:22px Caveat,cursive;color:var(--green);margin-top:12px}
+
+.sketch-wrap{
+  max-width:870px;margin:0 auto 30px;padding:25px 22px;
+  background:#fff9ed;border:1px dashed #b49a75;
+}
+.sketch-wrap p{
+  max-width:680px;margin:0 auto 15px;text-align:center;
+  font-size:12px;line-height:1.8;color:#75634e;
+}
+.sketch{
+  min-height:220px;display:flex;justify-content:center;align-items:center;
+  gap:clamp(12px,4vw,45px);flex-wrap:wrap;padding:15px;
+}
+.sketch-item{width:clamp(105px,22%,170px);text-align:center;color:#6b573f}
+.sketch-item svg{width:100%;height:125px;overflow:visible}
+.sketch-item span{display:block;font:20px Caveat,cursive;margin-top:4px}
+
+.vision{
+  max-width:870px;margin:0 auto 30px;padding:25px 22px;
+  background:#e8dcc5;border:1px solid #c8b592;
+}
+.vision p{
+  font-size:12px;line-height:1.8;color:#75634e;
+  text-align:center;max-width:680px;margin:0 auto 18px;
+}
+.vision-board{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;max-width:760px;margin:auto;
+}
+.vision-tile{
+  min-height:125px;padding:12px 8px;background:#fff9ed;
+  border:1px solid #d7c5a5;box-shadow:0 5px 12px #59452b18;
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;
+}
+.vision-tile:nth-child(odd){transform:rotate(-1deg)}
+.vision-tile:nth-child(even){transform:rotate(1deg)}
+.vision-tile .emoji{font-size:31px;margin-bottom:7px}
+.vision-tile strong{font:19px Caveat,cursive;color:#687653}
+.vision-tile small{font-size:10px;line-height:1.5;color:#806044;margin-top:4px}
+
+.qr-section{
+  max-width:870px;margin:0 auto;padding:27px 22px;
+  text-align:center;border:1px dashed #a88e6b;
+}
+.qr-section h2{
+  font:25px "Playfair Display",serif;text-align:center;
+  margin-bottom:12px;color:#523d2c;
+}
+.qr-section p{
+  font-size:12px;line-height:1.8;color:#75634e;
+  max-width:660px;margin:0 auto 14px;
+}
+.qr-paper{
+  display:flex;justify-content:center;align-items:center;
+  width:max-content;max-width:100%;margin:20px auto;
+  padding:17px;background:#fffaf0;border:1px solid #c8b592;
+  box-shadow:0 6px 15px #59452b20;
+}
+.qr-paper img{display:block;width:190px;height:190px;object-fit:contain}
+.qr-caption{font:23px Caveat,cursive;color:#687653;margin-top:10px}
+.qr-note{font-size:10px!important;margin-top:10px!important}
+
+.open-website-btn{
+  display:inline-block;
+  margin:14px auto 0;
+  padding:12px 25px;
+  text-decoration:none;
+  color:#fff;
+  background:#657253;
+  border:1px solid #526044;
+  border-radius:4px;
+  font-family:Poppins,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+  box-shadow:3px 4px 0 #a28b69;
+  transition:.25s ease;
+}
+.open-website-btn:hover{
+  background:#806044;
+  transform:translateY(-4px);
+  box-shadow:3px 8px 0 #b7a17f;
+}
+.end{text-align:center;font:23px Caveat,cursive;color:#7b674f;margin:30px 0 0}
+
+@media(max-width:650px){
+  body{padding:10px 7px}
+  .inner{padding:35px 22px}
+  .dream-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .dream-card{padding:7px 7px 39px}
+  .dream-card:nth-child(2){margin-top:15px}
+  .card-caption{font-size:18px}
+  .story{padding:20px}
+  .sketch-wrap,.vision,.qr-section{padding:21px 14px}
+  .vision-board{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:390px){
+  .dream-grid{grid-template-columns:1fr}
+  .dream-card{max-width:270px;width:100%;margin:0 auto!important}
+}
+</style>
+</head>
+
+<body>
+<main class="sheet">
+<div class="top"></div>
+<div class="inner">
+
+<div class="page-no">03</div>
+<p class="kicker">Mga mithiin na nagbibigay-direksiyon sa aking buhay</p>
+<h1>Aming Pangarap at Inspirasyon</h1>
+<p class="subtitle">Unti-unting tinutupad ang mga pangarap, isang hakbang sa bawat araw</p>
+
+<nav class="navigation">
+  <a href="index.html" class="nav-btn">⌂ Home</a>
+  <a href="page2.html" class="nav-btn">✦ Pahina 1</a>
+  <a href="page3.html" class="nav-btn">♡ Pahina 2</a>
+  <a href="page4.html" class="nav-btn active">❀ Pahina 3</a>
+</nav>
+
+<div class="rule">✦ ✧ ✦</div>
+<p class="intro">
+Bawat pangarap ay nagsisimula sa isang simpleng hangarin. Maaaring hindi
+madaling makamit ang mga ito, ngunit sa tulong ng sipag, tiyaga, pananalig,
+at suporta ng mga taong mahalaga sa akin, naniniwala akong unti-unti ko
+ring maaabot ang mga minimithi ko sa buhay.
+</p>
+
+<div class="rule">✧ ───── ✧</div>
+<h2 class="section-title">Mga Pangarap na Nais Kong Matupad</h2>
+
+<div class="dream-grid">
+  <div class="dream-card">
+    <div class="tape"></div>
+    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700" alt="Masayang tahanan">
+    <div class="card-caption">Masayang Pamilya</div>
+  </div>
+  <div class="dream-card">
+    <div class="tape"></div>
+    <img src="grad.jpg" alt="Mga mag-aaral sa pagtatapos">
+    <div class="card-caption">Pagtatapos sa Pag-aaral</div>
+  </div>
+  <div class="dream-card">
+    <div class="tape"></div>
+    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=700" alt="Lugar ng trabaho">
+    <div class="card-caption">Matagumpay na career</div>
+  </div>
+</div>
+
+<section class="story">
+<h2>Ang Aming Pangarap sa Buhay</h2>
+<p>
+Pangarap kong makatapos ng pag-aaral, magkaroon ng maayos na trabaho,
+at makatulong sa aking pamilya. Gusto kong masuklian ang kanilang
+pagsisikap at mga sakripisyo para sa akin. Nais ko ring magkaroon ng
+buhay na puno ng masasayang karanasan, kapayapaan, at mga pagkakataong
+patuloy akong matututo at uunlad.
+</p>
+<p style="margin-top:12px">
+Alam kong hindi palaging magiging madali ang pag-abot sa aking mga
+pangarap. May mga pagsubok at pagkakataong mapapagod ako, ngunit
+pipiliin kong magpatuloy. Para sa akin, bawat maliit na hakbang ay
+mahalaga basta hindi ako susuko at patuloy akong magsisikap.
+</p>
+<div class="hand">— Darating din ang araw na matutupad ang mga ito. ♡</div>
+</section>
+
+<div class="rule">✦ ✧ ✦</div>
+<h2 class="section-title">Ang Larawan ng Aming Kinabukasan</h2>
+
+<section class="sketch-wrap">
+<p>
+Ang mga guhit na ito ay sumisimbolo sa buhay na pinapangarap kong
+makamit: isang tahanang puno ng pagmamahalan, pagtatapos na bunga
+ng pagsisikap, at trabahong makatutulong sa aking pamilya.
+</p>
+
+<div class="sketch">
+  <div class="sketch-item">
+    <svg viewBox="0 0 160 125" fill="none" stroke="#806044" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-label="Guhit ng bahay">
+      <path d="M20 58 L80 12 L140 58"/><path d="M34 53 V111 H126 V53"/>
+      <path d="M68 111 V76 Q80 62 92 76 V111"/><path d="M45 68 H61 V84 H45 Z"/>
+      <path d="M101 68 H117 V84 H101 Z"/><path d="M18 114 H142"/>
+    </svg>
+    <span>Masayang Tahanan</span>
+  </div>
+
+  <div class="sketch-item">
+    <svg viewBox="0 0 160 125" fill="none" stroke="#687653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-label="Guhit ng diploma">
+      <path d="M34 18 H126 V91 H34 Z"/><path d="M48 37 H112 M48 51 H105 M48 65 H91"/>
+      <path d="M80 91 V105"/><circle cx="80" cy="103" r="12"/>
+      <path d="M73 113 L69 124 L80 118 L91 124 L87 113"/>
+    </svg>
+    <span>Diploma at Tagumpay</span>
+  </div>
+
+  <div class="sketch-item">
+    <svg viewBox="0 0 160 125" fill="none" stroke="#98704e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-label="Guhit ng hagdan patungo sa pangarap">
+      <path d="M25 108 H55 V88 H80 V67 H105 V46 H135"/>
+      <path d="M25 108 V117 H135"/><path d="M112 24 L135 46 L112 68"/>
+      <path d="M47 77 L57 67 L67 77"/>
+    </svg>
+    <span>Maunlad na Kinabukasan</span>
+  </div>
+</div>
+
+<p style="font:20px Caveat,cursive;color:#687653;margin-top:5px">
+“Mangarap nang mataas at samahan ito ng gawa.”
+</p>
+</section>
+
+<div class="rule">✧ ───── ✧</div>
+<section class="vision">
+<h2>Our Digital Vision Board</h2>
+<p>
+Narito ang ilan sa mga bagay na nagbibigay-inspirasyon sa akin at
+nagsisilbing paalala kung bakit mahalagang magsikap araw-araw.
+</p>
+
+<div class="vision-board">
+  <div class="vision-tile"><span class="emoji">🎓</span><strong>Graduate</strong><small>Makatapos ng pag-aaral</small></div>
+  <div class="vision-tile"><span class="emoji">🏡</span><strong>Dream Home</strong><small>Magkaroon ng sariling tahanan</small></div>
+  <div class="vision-tile"><span class="emoji">💼</span><strong>Dream Career</strong><small>Makahanap ng magandang trabaho</small></div>
+  <div class="vision-tile"><span class="emoji">❤️</span><strong>Family</strong><small>Matulungan at mapasaya ang pamilya</small></div>
+</div>
+</section>
+
+<section class="qr-section">
+<h2>My QR Code</h2>
+<p>I-scan ang QR code o pindutin ang button sa ibaba upang bisitahin ang aking website.</p>
+
+<div class="qr-paper">
+  <img src="qr4.jpg" alt="QR Code ng aking paglalakbay">
+</div>
+
+<p class="qr-caption">Scan to Discover ♡</p>
+<p class="qr-note">Isang maliit na code para sa isang malaking alaala.</p>
+
+<a
+  href="pad.html"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="open-website-btn">
+  🌐 Buksan ang Website
+</a>
+</section>
+
+<div class="rule">✧ ───── ✧</div>
+<p class="end">"Sa bawat paglalakbay, may alaalang mananatili." ♡</p>
+
+</div>
+</main>
+</body>
+</html>
