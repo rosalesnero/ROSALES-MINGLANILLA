@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3e8d2">
+<title>Tuklasin ang Antipolo | Mapa ng mga Pasyalan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root {
+--paper:#f3e8d2;
+--ink:#463426;
+--brown:#806044;
+--green:#687653;
+--muted:#8b7863;
+--line:#bda987;
+}
+
+* {
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+min-height:100vh;
+padding:30px 15px;
+background:#c9b99d;
+color:var(--ink);
+font-family:Poppins,sans-serif;
+background-image:radial-gradient(#8f795c22 1px,transparent 1px);
+background-size:9px 9px;
+}
+
+.sheet {
+width:min(1100px,100%);
+margin:auto;
+background:var(--paper);
+position:relative;
+overflow:hidden;
+border:1px solid var(--line);
+box-shadow:0 18px 55px #34261955;
+background-image:repeating-linear-gradient(
+0deg,transparent 0 35px,#9d846018 36px,transparent 37px
+);
+}
+
+.sheet:before {
+content:"";
+position:absolute;
+inset:13px;
+border:1px solid #9c80604d;
+pointer-events:none;
+}
+
+.top {
+height:12px;
+background:repeating-linear-gradient(
+135deg,#6c7654 0 12px,#e9d9bc 12px 24px,#98704e 24px 36px
+);
+}
+
+.inner {
+position:relative;
+z-index:1;
+padding:clamp(28px,6vw,65px);
+}
+
+/* BACK TO HOME BUTTON */
+.back-home {
+display:inline-block;
+margin-bottom:25px;
+padding:10px 20px;
+background:#687653;
+color:white;
+text-decoration:none;
+font:11px Poppins,sans-serif;
+letter-spacing:1px;
+border:1px solid #526044;
+box-shadow:3px 4px 0 #c9b99d;
+transition:.2s;
+}
+
+.back-home:hover {
+background:#493525;
+transform:translateY(-2px);
+}
+
+.kicker {
+text-align:center;
+font-size:10px;
+letter-spacing:4px;
+text-transform:uppercase;
+color:var(--muted);
+}
+
+h1 {
+text-align:center;
+font:clamp(42px,7vw,72px)/1.05 "DM Serif Display",serif;
+margin:12px 0 4px;
+color:#493525;
+}
+
+.subtitle {
+text-align:center;
+font:27px Caveat,cursive;
+color:var(--green);
+}
+
+.stars {
+text-align:center;
+color:#9b815d;
+letter-spacing:10px;
+margin:20px 0;
+}
+
+.intro {
+text-align:center;
+max-width:680px;
+margin:18px auto 35px;
+font-size:13px;
+line-height:1.9;
+color:#76634e;
+}
+
+/* MGA PAMAGAT */
+.section-heading {
+text-align:center;
+margin:35px 0 22px;
+}
+
+.section-heading h2 {
+font:30px "Playfair Display",serif;
+color:#523d2c;
+}
+
+.section-heading p {
+font:21px Caveat,cursive;
+color:var(--green);
+}
+
+/* PAGHAHANAP */
+.search-box {
+max-width:650px;
+margin:0 auto 17px;
+}
+
+.search-box input {
+width:100%;
+padding:13px 17px;
+border:1px solid #bda987;
+background:#fff9ed;
+color:#493525;
+font:12px Poppins;
+outline:none;
+box-shadow:3px 4px 0 #c9b99d;
+}
+
+/* MGA FILTER */
+.filters {
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:25px;
+}
+
+.filter-btn {
+padding:9px 16px;
+background:#e6d4b5;
+color:#59432e;
+border:1px solid #bda987;
+font:11px Poppins;
+cursor:pointer;
+transition:.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+background:#657253;
+color:white;
+}
+
+/* MAPA */
+.map-frame {
+max-width:900px;
+margin:0 auto 35px;
+padding:14px;
+background:#fff9ed;
+border:1px solid #c8b592;
+box-shadow:6px 8px 18px #59452b30;
+position:relative;
+}
+
+.map-tape {
+position:absolute;
+width:100px;
+height:25px;
+background:#c6b58b99;
+top:-13px;
+left:40%;
+transform:rotate(-4deg);
+z-index:3;
+}
+
+#map {
+width:100%;
+height:490px;
+border:1px solid #bda987;
+z-index:1;
+}
+
+.map-caption {
+text-align:center;
+font:21px Caveat,cursive;
+color:#806044;
+padding-top:13px;
+}
+
+.leaflet-popup-content-wrapper {
+background:#fff8e9;
+color:#463426;
+border-radius:4px;
+border:1px solid #bda987;
+}
+
+.leaflet-popup-tip {
+background:#fff8e9;
+}
+
+.popup-title {
+font:18px "Playfair Display",serif;
+color:#526044;
+}
+
+.popup-location {
+font:17px Caveat,cursive;
+color:#98704e;
+}
+
+.popup-description {
+font-size:11px;
+line-height:1.7;
+margin-top:7px;
+}
+
+.popup-photo {
+width:100%;
+height:130px;
+object-fit:cover;
+margin-top:8px;
+border:3px solid white;
+}
+
+/* MGA DESTINASYON */
+.destinations {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+max-width:900px;
+margin:auto;
+}
+
+.place-card {
+position:relative;
+background:#fff9ed;
+border:1px solid #d7c5a5;
+padding:12px 12px 17px;
+box-shadow:0 6px 15px #59452b25;
+cursor:pointer;
+transition:.25s;
+}
+
+.place-card:nth-child(3n+1) {
+transform:rotate(-1.5deg);
+}
+
+.place-card:nth-child(3n+2) {
+transform:rotate(1.5deg);
+}
+
+.place-card:hover {
+transform:translateY(-6px) rotate(0);
+box-shadow:0 12px 20px #59452b35;
+}
+
+.card-tape {
+position:absolute;
+top:-10px;
+left:35%;
+width:65px;
+height:21px;
+background:#c6b58b99;
+transform:rotate(-6deg);
+z-index:2;
+}
+
+.place-image {
+width:100%;
+aspect-ratio:4/3;
+object-fit:cover;
+display:block;
+border:1px solid #d7c5a5;
+filter:sepia(.08) saturate(.9);
+background:#ded0b5;
+}
+
+.place-info {
+padding:13px 5px 5px;
+}
+
+.place-info h3 {
+font:19px "Playfair Display",serif;
+color:#523d2c;
+margin-bottom:5px;
+}
+
+.place-info p {
+font-size:10px;
+color:#806d57;
+line-height:1.8;
+}
+
+.place-category {
+display:inline-block;
+margin-top:9px;
+padding:4px 9px;
+background:#e2e2ce;
+color:#596448;
+font-size:9px;
+}
+
+.view-btn {
+display:block;
+margin-top:12px;
+padding:9px;
+text-align:center;
+background:#687653;
+color:white;
+font-size:10px;
+letter-spacing:1px;
+}
+
+/* TUNGKOL SA MAPA */
+.note {
+max-width:750px;
+margin:35px auto 20px;
+padding:25px;
+background:#e8dcc5;
+border:1px dashed #a88e6b;
+text-align:center;
+}
+
+.note h2 {
+font:25px "Playfair Display",serif;
+margin-bottom:10px;
+}
+
+.note p {
+font-size:12px;
+line-height:1.9;
+color:#76634e;
+}
+
+.end {
+text-align:center;
+font:24px Caveat,cursive;
+color:#7b674f;
+margin-top:30px;
+}
+
+footer {
+text-align:center;
+padding:20px;
+margin-top:30px;
+border-top:1px dashed #bda987;
+color:#8b7863;
+font-size:10px;
+}
+
+@media(max-width:700px) {
+body {padding:10px 7px;}
+.inner {padding:35px 22px;}
+#map {height:380px;}
+.destinations {
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+.place-info h3 {font-size:16px;}
+}
+
+@media(max-width:420px) {
+.destinations {grid-template-columns:1fr;}
+#map {height:340px;}
+}
+</style>
+</head>
+
+<body>
+
+<main class="sheet">
+<div class="top"></div>
+
+<div class="inner">
+
+<!-- BACK TO HOME -->
+<a href="index.html" class="back-home">
+← BACK TO HOME
+</a>
+
+<p class="kicker">Isang munting paglalakbay sa Lalawigan ng Rizal</p>
+
+<h1>Tuklasin ang Antipolo</h1>
+
+<p class="subtitle">“Halina't tuklasin ang ganda ng Lungsod sa Kalangitan...”</p>
+
+<div class="stars">✦ ✧ ✦</div>
+
+<p class="intro">
+Maligayang pagdating sa Antipolo, Rizal! Isang lungsod na
+punô ng magagandang tanawin, makasaysayang simbahan,
+sining, talon, at mga lugar na may kahanga-hangang tanawin.
+Tuklasin ang bawat pasyalan at alamin ang mga kuwentong
+nagpapatingkad sa kagandahan ng Antipolo.
+</p>
+
+<!-- BAHAGI NG MAPA -->
+<section id="map-section">
+
+<div class="section-heading">
+<h2>Mapa ng Antipolo</h2>
+<p>Hanapin ang susunod mong pupuntahan ♡</p>
+</div>
+
+<div class="search-box">
+<input type="text" id="search"
+placeholder="⌕ Maghanap ng mga pasyalan...">
+</div>
+
+<div class="filters">
+<button class="filter-btn active" data-category="All">Lahat ng Lugar</button>
+<button class="filter-btn" data-category="Historical">🏛 Makasaysayan</button>
+<button class="filter-btn" data-category="Nature">🌿 Kalikasan</button>
+<button class="filter-btn" data-category="Museum">🎨 Museo</button>
+<button class="filter-btn" data-category="Religious">✧ Panrelihiyon</button>
+<button class="filter-btn" data-category="Viewpoint">☁ Tanawing Maganda</button>
+</div>
+
+<div class="map-frame">
+<div class="map-tape"></div>
+<div id="map"></div>
+<p class="map-caption">
+Isang munting gabay sa magagandang pasyalan ng Antipolo ♡
+</p>
+</div>
+
+</section>
+
+<!-- MGA DESTINASYON -->
+<section id="destinations">
+
+<div class="section-heading">
+<h2>Mga Lugar na Dapat Tuklasin</h2>
+<p>Mga alaala at tanawin mula sa Antipolo...</p>
+</div>
+
+<div class="destinations" id="destination-list"></div>
+
+</section>
+
+<!-- TUNGKOL -->
+<section class="note" id="about">
+<h2>Tungkol sa Mapa</h2>
+<p>
+Ang interaktibong mapa na ito ay nagpapakita ng mga
+kilalang pasyalan sa Lungsod ng Antipolo, Rizal.
+Nilikha ito upang gabayan ang mga bisita sa pagtuklas
+ng mga likas na yaman, makasaysayang pook, simbahan,
+at magagandang tanawin ng lungsod.
+<br><br>
+Tuklasin ang Antipolo, isang lugar sa bawat paglalakbay.
+</p>
+</section>
+
+<p class="end">
+“Bawat lugar ay may kuwentong karapat-dapat alalahanin.” ♡
+</p>
+
+<footer>
+TUKLASIN ANG ANTIPOLO © 2026
+<br><br>
+Ginawa nang may pagmamahal para sa Antipolo, Rizal
+<br>
+Mapa at datos © Esri at mga tagapagbigay ng geographic data
+<br>
+Mga larawan: Pamahalaang Panlalawigan ng Rizal at Wikimedia Commons
+</footer>
+
+</div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// PAGBUO NG MAPA
+const map = L.map('map', {
+zoomControl:true,
+scrollWheelZoom:true
+}).setView([14.604,121.185],13);
+
+// TOTOONG ONLINE STREET MAP
+const streetMap = L.tileLayer(
+'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+{
+attribution:'Tiles &copy; Esri — Sources: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCAN, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community',
+maxZoom:19,
+maxNativeZoom:19
+}
+).addTo(map);
+
+// SATELLITE VIEW
+const satelliteMap = L.tileLayer(
+'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+{
+attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+maxZoom:19,
+maxNativeZoom:19
+}
+);
+
+L.control.layers(
+{
+'Street Map':streetMap,
+'Satellite':satelliteMap
+},
+null,
+{
+position:'topright',
+collapsed:true
+}
+).addTo(map);
+
+L.control.scale({
+metric:true,
+imperial:false
+}).addTo(map);
+
+
+// MGA DESTINASYON
+const places = [
+
+{
+name:"Pintô Art Museum",
+location:"Grand Heights, Brgy. San Roque, Antipolo",
+lat:14.5787,
+lng:121.1740,
+category:"Museum",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Pinto_Art_Museum_Entrance%2C_Antipolo%2C_Rizal.jpg?width=900",
+description:"Isang museo na nagtatampok ng mga likhang-sining ng mga Pilipinong alagad ng sining, magagandang hardin, at kakaibang arkitektura."
+},
+
+{
+name:"Hinulugang Taktak",
+location:"Brgy. Dela Paz, Antipolo",
+lat:14.5865,
+lng:121.1750,
+category:"Nature",
+image:"https://www.rizalprovince.ph/tourism/Rizal%20Major%20Tourist%20Destination%20and%20festivals/ANTIPOLO/HINULUGANG%20TAKTAK/hinulugang%20taktak%201.JPG",
+description:"Isang kilalang talon at pambansang liwasang likas na tanyag sa malamig na tubig at magagandang tanawin."
+},
+
+{
+name:"Katedral ng Antipolo",
+location:"P. Oliveros Street, Antipolo",
+lat:14.5878,
+lng:121.1760,
+category:"Religious",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/AntipoloCathedral.jpg?width=900",
+description:"Isang makasaysayang dambana na iniaalay sa Mahal na Birhen ng Kapayapaan at Mabuting Paglalakbay."
+},
+
+{
+name:"Cloud 9 360° View",
+location:"Sumulong Highway, Antipolo",
+lat:14.5867,
+lng:121.1597,
+category:"Viewpoint",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Cloud%209%20360%C2%B0%20View.jpg?width=900",
+description:"Isang kilalang pasyalan na may tulay na nakasabit at malawak na tanawin ng Metro Manila."
+},
+
+{
+name:"Mystical Cave",
+location:"Brgy. San Luis, Antipolo",
+lat:14.6320,
+lng:121.1850,
+category:"Nature",
+image:"https://www.rizalprovince.ph/tourism/Rizal%20Major%20Tourist%20Destination%20and%20festivals/ANTIPOLO/MYSTICAL%20CAVE/mysticalcave2.jpg",
+description:"Isang kuweba na kilala sa mga likas na pormasyon ng bato at mga hugis na nabuo sa paglipas ng panahon."
+},
+
+{
+name:"Simbahan ng Boso-Boso",
+location:"Brgy. San Jose, Antipolo",
+lat:14.6396,
+lng:121.2384,
+category:"Historical",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Boso-boso%20Church.jpg?width=900",
+description:"Isang makasaysayang simbahan na matatagpuan sa lumang pamayanan ng Boso-Boso sa Antipolo."
+},
+
+{
+name:"PACEM Eco Park",
+location:"Sumulong Highway, Antipolo",
+lat:14.5860,
+lng:121.1690,
+category:"Nature",
+image:"https://rizalprovince.ph/tourism/images/Pacem%20Eco%20Park%20-%20Antipolo%20%281%29.jpg",
+description:"Isang luntiang lugar para sa pag-aaral tungkol sa kalikasan at pagpapahalaga sa kapaligiran."
+},
+
+{
+name:"Via Dolorosa",
+location:"Pinagmisahan Street, Antipolo",
+lat:14.5800,
+lng:121.1780,
+category:"Religious",
+image:"https://rizalprovince.ph/tourism/Rizal%20Major%20Tourist%20Destination%20and%20festivals/ANTIPOLO/VIA%20DOLOROSA/viadolorosa%201.jpg",
+description:"Isang banal na lugar na dinarayo ng mga deboto para sa panalangin, pagninilay, at mga gawaing panrelihiyon."
+}
+
+];
+
+
+// CUSTOM RED PIN
+const customIcon = L.divIcon({
+
+className:'custom-map-pin',
+
+html:`
+<div style="
+position:relative;
+width:34px;
+height:42px;
+filter:drop-shadow(1px 3px 3px #33271988)
+">
+<svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true">
+<path
+d="M17 1C8.2 1 1.5 7.7 1.5 16.2c0 11.2 15.5 24.5 15.5 24.5S32.5 27.4 32.5 16.2C32.5 7.7 25.8 1 17 1Z"
+fill="#a34f36"
+stroke="#fff8e9"
+stroke-width="2"
+/>
+<circle cx="17" cy="16" r="6.5" fill="#fff8e9"/>
+<circle cx="17" cy="16" r="3" fill="#a34f36"/>
+</svg>
+</div>
+`,
+
+iconSize:[34,42],
+iconAnchor:[17,41],
+popupAnchor:[0,-38]
+
+});
+
+
+// PAGPAPAKITA NG MGA PIN
+let markers = [];
+let currentCategory = "All";
+
+function displayPlaces() {
+
+markers.forEach(marker => map.removeLayer(marker));
+markers = [];
+
+const search = document.getElementById("search").value.toLowerCase();
+
+const filtered = places.filter(place => {
+
+const categoryMatch =
+currentCategory === "All" ||
+place.category === currentCategory;
+
+const searchMatch =
+place.name.toLowerCase().includes(search) ||
+place.location.toLowerCase().includes(search) ||
+place.category.toLowerCase().includes(search);
+
+return categoryMatch && searchMatch;
+
+});
+
+filtered.forEach(place => {
+
+const marker = L.marker(
+[place.lat,place.lng],
+{icon:customIcon}
+).addTo(map);
+
+marker.bindPopup(`
+<div class="popup-title">${place.name}</div>
+<div class="popup-location">${place.location}</div>
+
+<img
+class="popup-photo"
+src="${place.image}"
+alt="${place.name}"
+onerror="this.style.display='none'">
+
+<div class="popup-description">
+${place.description}
+</div>
+`);
+
+markers.push(marker);
+
+});
+
+displayCards(filtered);
+
+}
+
+
+// PAGPAPAKITA NG MGA DESTINASYON
+function displayCards(filtered) {
+
+const container = document.getElementById("destination-list");
+
+container.innerHTML = "";
+
+if(filtered.length === 0) {
+
+container.innerHTML = `
+<p style="
+grid-column:1/-1;
+text-align:center;
+font:23px Caveat;
+color:#806044
+">
+Walang nahanap na pasyalan ♡
+</p>
+`;
+
+return;
+
+}
+
+filtered.forEach(place => {
+
+const card = document.createElement("article");
+
+card.className = "place-card";
+
+card.innerHTML = `
+
+<div class="card-tape"></div>
+
+<img
+class="place-image"
+src="${place.image}"
+alt="${place.name}"
+loading="lazy"
+onerror="this.src='https://placehold.co/600x450/e8dcc5/806044?text=Larawan+ng+Antipolo'">
+
+<div class="place-info">
+
+<h3>${place.name}</h3>
+
+<p>📍 ${place.location}</p>
+
+<p style="margin-top:8px">
+${place.description}
+</p>
+
+<span class="place-category">
+${getCategoryName(place.category)}
+</span>
+
+<div class="view-btn">
+TINGNAN SA MAPA ✦
+</div>
+
+</div>
+`;
+
+card.addEventListener("click",() => {
+
+map.flyTo([place.lat,place.lng],16);
+
+const marker = markers.find(m => {
+
+const pos = m.getLatLng();
+
+return pos.lat === place.lat && pos.lng === place.lng;
+
+});
+
+if(marker) {
+marker.openPopup();
+}
+
+document.getElementById("map-section")
+.scrollIntoView({behavior:"smooth"});
+
+});
+
+container.appendChild(card);
+
+});
+
+}
+
+
+// PAGSASALIN NG MGA KATEGORYA
+function getCategoryName(category) {
+
+const names = {
+
+Historical:"Makasaysayan",
+Nature:"Kalikasan",
+Museum:"Museo",
+Religious:"Panrelihiyon",
+Viewpoint:"Tanawing Maganda"
+
+};
+
+return names[category] || category;
+
+}
+
+
+// MGA FILTER BUTTON
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+button.addEventListener("click",() => {
+
+document.querySelectorAll(".filter-btn")
+.forEach(btn => btn.classList.remove("active"));
+
+button.classList.add("active");
+
+currentCategory = button.dataset.category;
+
+displayPlaces();
+
+});
+
+});
+
+
+// SEARCH FUNCTION
+document.getElementById("search").addEventListener("input",() => {
+
+displayPlaces();
+
+});
+
+
+// INITIAL DISPLAY
+displayPlaces();
+
+// AYUSIN ANG SUKAT NG MAPA
+setTimeout(() => map.invalidateSize(),250);
+
+window.addEventListener("resize",() => {
+map.invalidateSize();
+});
+
+</script>
+
+</body>
+</html>
