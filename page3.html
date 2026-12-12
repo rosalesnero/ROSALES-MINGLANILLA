@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3e8d2">
+<title>Pahina 2 | Mga Paboritong Lugar at Paglalakbay</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--paper:#f3e8d2;
+--ink:#463426;
+--brown:#806044;
+--green:#687653;
+--muted:#8b7863;
+--line:#bda987;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+min-height:100vh;
+padding:30px 15px;
+background:#c9b99d;
+color:var(--ink);
+font-family:Poppins,sans-serif;
+background-image:radial-gradient(#8f795c22 1px,transparent 1px);
+background-size:9px 9px;
+}
+
+.sheet{
+width:min(1050px,100%);
+margin:auto;
+background:var(--paper);
+position:relative;
+overflow:hidden;
+border:1px solid var(--line);
+box-shadow:0 18px 55px #34261955;
+background-image:repeating-linear-gradient(0deg,transparent 0 35px,#9d846018 36px,transparent 37px);
+}
+
+.sheet:before{
+content:"";
+position:absolute;
+inset:13px;
+border:1px solid #9c80604d;
+pointer-events:none;
+}
+
+.top{
+height:12px;
+background:repeating-linear-gradient(135deg,#6c7654 0 12px,#e9d9bc 12px 24px,#98704e 24px 36px);
+}
+
+.inner{
+position:relative;
+z-index:1;
+padding:clamp(28px,6vw,65px);
+}
+
+.page-no{
+position:absolute;
+right:28px;
+top:24px;
+font:17px Caveat,cursive;
+color:#9b815d;
+}
+
+.kicker{
+text-align:center;
+font-size:10px;
+letter-spacing:4px;
+text-transform:uppercase;
+color:var(--muted);
+}
+
+h1{
+text-align:center;
+font:clamp(38px,6vw,65px)/1.05 "DM Serif Display",serif;
+margin:13px 0 4px;
+color:#493525;
+}
+
+.subtitle{
+text-align:center;
+font:27px Caveat,cursive;
+color:var(--green);
+}
+
+/* NAVIGATION */
+
+.navigation{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:13px;
+margin:28px auto 35px;
+max-width:850px;
+}
+
+.nav-btn{
+display:inline-block;
+text-decoration:none;
+color:#59432e;
+background:#e6d4b5;
+border:1px solid #bda987;
+padding:11px 20px;
+font-family:Poppins,sans-serif;
+font-size:12px;
+font-weight:600;
+letter-spacing:1px;
+box-shadow:3px 4px 0 #b7a17f;
+transition:.25s ease;
+position:relative;
+}
+
+.nav-btn:nth-child(odd){
+transform:rotate(-2deg);
+background:#eee0c5;
+}
+
+.nav-btn:nth-child(even){
+transform:rotate(2deg);
+background:#d9d8bd;
+}
+
+.nav-btn:hover{
+transform:translateY(-5px) rotate(0deg);
+background:#657253;
+color:white;
+box-shadow:3px 8px 0 #a28b69;
+}
+
+.nav-btn.active{
+background:#657253;
+color:white;
+border-color:#526044;
+}
+
+.intro{
+text-align:center;
+max-width:700px;
+margin:18px auto 28px;
+font-size:13px;
+line-height:1.9;
+color:#76634e;
+}
+
+.rule{
+text-align:center;
+color:#9b815d;
+letter-spacing:10px;
+margin:22px 0;
+}
+
+.section-title{
+text-align:center;
+font:25px "Playfair Display",serif;
+color:#523d2c;
+margin:10px 0 18px;
+}
+
+/* PHOTO CARDS */
+
+.places{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+max-width:850px;
+margin:0 auto 35px;
+}
+
+.place{
+position:relative;
+background:#fff9ed;
+padding:10px 10px 45px;
+box-shadow:0 8px 18px #59452b30;
+border:1px solid #d7c5a5;
+}
+
+.place:nth-child(1){
+transform:rotate(-2deg);
+}
+
+.place:nth-child(2){
+transform:rotate(1.5deg);
+margin-top:20px;
+}
+
+.place:nth-child(3){
+transform:rotate(2.5deg);
+}
+
+.tape{
+position:absolute;
+top:-11px;
+left:34%;
+width:70px;
+height:22px;
+background:#c6b58b99;
+transform:rotate(-8deg);
+z-index:2;
+}
+
+.place img{
+width:100%;
+aspect-ratio:4/5;
+object-fit:cover;
+display:block;
+}
+
+.place-caption{
+position:absolute;
+bottom:8px;
+left:8px;
+right:8px;
+text-align:center;
+font:20px Caveat,cursive;
+color:#76634d;
+}
+
+/* STORY */
+
+.story{
+max-width:850px;
+margin:10px auto 30px;
+padding:24px 28px;
+background:#e8dcc5;
+border:1px solid #c8b592;
+}
+
+.story h2{
+font:24px "Playfair Display",serif;
+text-align:center;
+margin-bottom:12px;
+color:#523d2c;
+}
+
+.story p{
+font-size:13px;
+line-height:2;
+color:#695640;
+text-align:justify;
+}
+
+.story .hand{
+text-align:right;
+font:22px Caveat,cursive;
+color:var(--green);
+margin-top:12px;
+}
+
+/* TRAVEL AND QR SECTION */
+
+.mapbox{
+max-width:850px;
+margin:0 auto 28px;
+padding:28px 24px;
+border:1px dashed #a88e6b;
+text-align:center;
+}
+
+.mapbox h2{
+font:25px "Playfair Display",serif;
+color:#523d2c;
+margin-bottom:8px;
+}
+
+.mapbox p{
+font-size:12px;
+line-height:1.8;
+color:#75634e;
+max-width:650px;
+margin:0 auto 16px;
+}
+
+.map-icon{
+font-size:31px;
+margin-bottom:10px;
+}
+
+/* TRAVEL PHOTO */
+
+.travel-photo{
+width:100%;
+max-width:550px;
+margin:20px auto;
+padding:9px;
+background:#fff9ed;
+border:1px solid #d7c5a5;
+box-shadow:0 6px 15px #59452b25;
+transform:rotate(-1deg);
+}
+
+.travel-photo img{
+width:100%;
+display:block;
+aspect-ratio:16/9;
+object-fit:cover;
+}
+
+/* QR IMAGE */
+
+.qr-paper{
+display:flex;
+justify-content:center;
+align-items:center;
+width:max-content;
+max-width:100%;
+margin:22px auto;
+padding:17px;
+background:#fffaf0;
+border:1px solid #c8b592;
+box-shadow:0 6px 15px #59452b20;
+}
+
+.qr-paper img{
+display:block;
+width:190px;
+height:190px;
+object-fit:contain;
+}
+
+.qr-caption{
+font:23px Caveat,cursive;
+color:#687653;
+margin-top:10px;
+}
+
+.qr-note{
+font-size:10px!important;
+margin-top:12px!important;
+}
+
+/* WEBSITE BUTTON */
+
+.website-btn{
+display:block;
+width:max-content;
+max-width:100%;
+margin:20px auto 10px;
+padding:12px 27px;
+background:#687653;
+color:white;
+text-decoration:none;
+font-family:Poppins,sans-serif;
+font-size:12px;
+font-weight:600;
+letter-spacing:1px;
+border:1px solid #526044;
+box-shadow:3px 4px 0 #b8a17c;
+transition:.25s ease;
+}
+
+.website-btn:hover{
+background:#806044;
+transform:translateY(-4px);
+box-shadow:3px 7px 0 #b8a17c;
+}
+
+/* BACK TO HOME BUTTON */
+
+.back-btn{
+display:block;
+width:max-content;
+max-width:100%;
+margin:30px auto 5px;
+padding:12px 27px;
+background:#e6d4b5;
+color:#59432e;
+text-decoration:none;
+font-family:Poppins,sans-serif;
+font-size:12px;
+font-weight:600;
+letter-spacing:1px;
+border:1px solid #bda987;
+box-shadow:3px 4px 0 #b7a17f;
+transition:.25s ease;
+}
+
+.back-btn:hover{
+background:#657253;
+color:white;
+transform:translateY(-4px);
+box-shadow:3px 7px 0 #a28b69;
+}
+
+.end{
+text-align:center;
+font:23px Caveat,cursive;
+color:#7b674f;
+margin:30px 0 0;
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+body{
+padding:10px 7px;
+}
+
+.inner{
+padding:35px 22px;
+}
+
+.navigation{
+gap:10px;
+margin:25px auto 30px;
+}
+
+.nav-btn{
+padding:10px 14px;
+font-size:10px;
+}
+
+.places{
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.place{
+padding:7px 7px 37px;
+}
+
+.place:nth-child(2){
+margin-top:15px;
+}
+
+.place-caption{
+font-size:17px;
+}
+
+.story{
+padding:20px;
+}
+
+.mapbox{
+padding:22px 15px;
+}
+
+.website-btn,
+.back-btn{
+font-size:11px;
+padding:11px 20px;
+}
+
+}
+
+@media(max-width:390px){
+
+.places{
+grid-template-columns:1fr;
+}
+
+.place{
+max-width:270px;
+width:100%;
+margin:0 auto!important;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<main class="sheet">
+
+<div class="top"></div>
+
+<div class="inner">
+
+<div class="page-no">02</div>
+
+<p class="kicker">
+Mga lugar na naging bahagi ng aking kuwento
+</p>
+
+<h1>Mga Paboritong Lugar at Paglalakbay</h1>
+
+<p class="subtitle">
+Mga lugar, alaala, at karanasang baon ko saan man magpunta
+</p>
+
+<!-- NAVIGATION BUTTONS -->
+
+<nav class="navigation">
+
+<a href="index.html" class="nav-btn">
+⌂ Home
+</a>
+
+<a href="page2.html" class="nav-btn">
+✦ Pahina 1
+</a>
+
+<a href="page3.html" class="nav-btn active">
+♡ Pahina 2
+</a>
+
+<a href="page4.html" class="nav-btn">
+❀ Pahina 3
+</a>
+
+</nav>
+
+<div class="rule">✦ ✧ ✦</div>
+
+<p class="intro">
+Hindi lamang destinasyon ang mahalaga sa bawat paglalakbay.
+Mas nagiging espesyal ito dahil sa mga alaalang nabubuo,
+mga taong nakakasama, at mga karanasang hindi madaling malimutan.
+Bawat lugar ay may sariling kuwento na nagiging bahagi ng aking buhay.
+</p>
+
+<div class="rule">✧ ───── ✧</div>
+
+<h2 class="section-title">
+Mga Lugar na Gusto Naming Balikan
+</h2>
+
+<!-- THREE PHOTO CARDS -->
+
+<div class="places">
+
+<div class="place">
+<div class="tape"></div>
+<img src="3.jpg" alt="Nature scenery">
+<div class="place-caption">Ganda ng Kalikasan</div>
+</div>
+
+<div class="place">
+<div class="tape"></div>
+<img src="2.jpg" alt="Mountain scenery">
+<div class="place-caption">Mga Tanawin</div>
+</div>
+
+<div class="place">
+<div class="tape"></div>
+<img src="1.jpg" alt="Lake scenery">
+<div class="place-caption">Tahimik na Lugar</div>
+</div>
+
+</div>
+
+<!-- TRAVEL STORY -->
+
+<section class="story">
+
+<h2>Ang Aming Paglalakbay</h2>
+
+<p>
+Isa sa mga bagay na gusto kong gawin ay ang mamasyal at makakita
+ng mga bagong lugar. Para sa akin, magandang paraan ito upang
+makapagpahinga mula sa pang-araw-araw na gawain at magkaroon
+ng mga bagong karanasan. Hindi kailangang malayo o magastos
+ang isang paglalakbay upang maging espesyal. Minsan, sapat na
+ang simpleng pamamasyal kasama ang pamilya at mga kaibigan.
+</p>
+
+<p style="margin-top:12px;">
+Sa bawat lugar na aking napupuntahan, may mga bagong tanawin,
+kuwento, at alaala akong nadadala. Naniniwala ako na ang
+paglalakbay ay hindi lamang tungkol sa pagpunta sa isang
+destinasyon, kundi pati na rin sa mga bagay na natututuhan
+natin sa bawat karanasan.
+</p>
+
+<div class="hand">
+— Mga alaalang iingatan ko ♡
+</div>
+
+</section>
+
+<div class="rule">✦ ✧ ✦</div>
+
+<!-- EXPLORE SECTION WITH QR IMAGE -->
+
+<section class="mapbox">
+
+<div class="map-icon">📍</div>
+
+<h2>Tuklasin ang Aking Paglalakbay</h2>
+
+<p>
+Bawat lugar ay may dalang kuwento at alaalang
+mananatili sa aking puso. Narito ang isa sa mga
+lugar na naging bahagi ng aking paglalakbay.
+</p>
+
+<p>
+I-scan ang QR code upang matuklasan ang karagdagang
+kuwento at impormasyon tungkol sa lugar na ito.
+</p>
+
+<!-- QR CODE IMAGE -->
+
+<div class="qr-paper">
+<img src="qr3.jpg" alt="QR Code ng aking paglalakbay">
+</div>
+
+<p class="qr-caption">
+Scan to Discover ♡
+</p>
+
+<p class="qr-note">
+Isang maliit na code para sa isang malaking alaala.
+</p>
+
+<!-- OPEN WEBSITE BUTTON -->
+<a
+href="map.html"
+target="_blank"
+rel="noopener noreferrer"
+class="website-btn">
+♡ Buksan ang Website
+</a>
+
+</section>
+
+<div class="rule">✧ ───── ✧</div>
+
+<p class="end">
+"Sa bawat paglalakbay, may alaalang mananatili." ♡
+</p>
+
